@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        :root { --primary: #2ecc71; --bg: #f4f7f6; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; display: flex; justify-content: center; }
+        .container { width: 95%; max-width: 800px; margin-top: 20px; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        header { background: var(--primary); color: white; padding: 40px 20px; text-align: center; }
+        .content { padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        .input-group { display: flex; gap: 10px; }
+        input { flex: 1; padding: 15px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; }
+        button { background: var(--primary); color: white; border: none; padding: 15px 25px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        #list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; margin-top: 20px; }
+        .item { background: #fff; border: 1px solid #eee; padding: 15px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border-left: 5px solid var(--primary); }
+        @media (max-width: 600px) { .input-group { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header><h1>Doa+</h1><p>Doe o que sobra, ajude quem precisa.</p></header>
+        <div class="content">
+            <div class="input-group">
+                <input type="text" id="donationInput" placeholder="Ex: 5kg de Arroz ou Agasalho">
+                <button onclick="addDonation()">Publicar Doação</button>
+            </div>
+            <div id="list"></div>
+        </div>
+    </div>
+    <script>
+        function addDonation() {
+            const val = document.getElementById('donationInput').value;
+            if(!val) return;
+            const item = document.createElement('div');
+            item.className = 'item';
+            item.innerHTML = `<strong>Disponível:</strong><br>${val}<br><small>Postado agora</small>`;
+            document.getElementById('list').prepend(item);
+            document.getElementById('donationInput').value = '';
+        }
+    </script>
+</body>
+</html>
